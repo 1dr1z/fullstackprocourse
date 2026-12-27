@@ -3,7 +3,7 @@
   "containerDefinitions": [
     {
       "name": "amigoscode-api",
-      "image": "idriz/amigoscode-api:latest",
+      "image": "idriz/amigoscode-api:27.12.2026.16.53.22",
       "essential": true,
       "memory": 512,
       "portMappings": [
