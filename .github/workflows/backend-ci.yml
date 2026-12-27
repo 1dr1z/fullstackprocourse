@@ -1,0 +1,38 @@
+name: CI - Build Backend
+on:
+  pull_request:
+    branches:
+      - master
+    paths:
+      - fullstackpro/**
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18.3
+        env:
+        POSTGRES_USER: amigoscode
+        POSTGRES_PASSWORD: postgres
+        POSTGRES_DB: customer
+        ports:
+          - 5332:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    defaults:
+      run:
+        working-directory: ./backend
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+          cache: 'maven'
+      - name: Build and run Unit/Integretion Test with Maven
+        run: mvn -ntp -B verify
